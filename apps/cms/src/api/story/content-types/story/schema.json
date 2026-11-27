@@ -1,0 +1,107 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stories",
+  "info": {
+    "singularName": "story",
+    "pluralName": "stories",
+    "displayName": "Story"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "repeatable": false,
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["Story", "Insight", "Policy brief"],
+      "required": true
+    },
+    "headline": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "headline",
+      "required": true
+    },
+    "teaser": {
+      "type": "text"
+    },
+    "leadImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "leadImageAltText": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "text",
+      "required": true
+    },
+    "location": {
+      "type": "string"
+    },
+    "date": {
+      "type": "date"
+    },
+    "author": {
+      "type": "string"
+    },
+    "body": {
+      "type": "dynamiczone",
+      "components": [
+        "story.pull-quote",
+        "story.image-full",
+        "story.stat-callout",
+        "story.video"
+      ]
+    },
+    "context": {
+      "type": "blocks"
+    },
+    "challenge": {
+      "type": "blocks"
+    },
+    "intervention": {
+      "type": "blocks"
+    },
+    "result": {
+      "type": "blocks"
+    },
+    "evidence": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::statistic.statistic"
+    },
+    "voices": {
+      "type": "json"
+    },
+    "capability": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::capability.capability"
+    },
+    "state": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::state.state"
+    },
+    "programme": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::programme.programme"
+    },
+    "consentConfirmed": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}

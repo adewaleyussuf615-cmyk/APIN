@@ -1,0 +1,44 @@
+[
+  {
+    "route": "/stories/oyo-from-hiv-positive-to-mentor-mother",
+    "source": "https://apin.org.ng/wp-content/uploads/2025/09/hivpmtct.jpg",
+    "local": "/assets/migrated/story-6ebc5c1a6b3430.webp",
+    "width": 1080,
+    "height": 1080
+  },
+  {
+    "route": "/stories/benue-helping-women-thrive",
+    "source": "https://apin.org.ng/wp-content/uploads/2025/09/FI3A0365.jpg",
+    "local": "/assets/migrated/story-383c62b047e875.webp",
+    "width": 2188,
+    "height": 2500
+  },
+  {
+    "route": "/stories/embracing-new-approaches-to-preventing-new-hiv-infections",
+    "source": "https://apin.org.ng/wp-content/uploads/2025/08/SepImagery-433.jpg",
+    "local": "/assets/migrated/story-0cc05eb13ebbe4.webp",
+    "width": 2500,
+    "height": 1669
+  },
+  {
+    "route": "/stories/before-meets-after-addressing-malnutrition-through-the-orphans-and-vulnerable-children-ovc-programme",
+    "source": "https://apin.org.ng/wp-content/uploads/2025/09/Capture-300x89.jpg",
+    "local": "/assets/migrated/story-9d84bb78425ea5.webp",
+    "width": 300,
+    "height": 89
+  },
+  {
+    "route": "/stories/strengthening-national-governance-and-oversight-of-infection-prevention-and-control-implementation-across-cdc-supported-sites",
+    "source": "https://apin.org.ng/wp-content/uploads/2025/03/SepImagery-471-2.jpg",
+    "local": "/assets/migrated/story-e9b71f1c7a0485.webp",
+    "width": 2500,
+    "height": 1669
+  },
+  {
+    "route": "/stories/apins-and-mieds-dynamic-approach-to-ending-food-insecurity-and-malnutrition-in-benue-state",
+    "source": "https://apin.org.ng/wp-content/uploads/2025/08/Food-Demonstration_Mangu_5.png",
+    "local": "/assets/migrated/story-31df80ea728e85.webp",
+    "width": 1000,
+    "height": 667
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "publications",
+  "info": {
+    "singularName": "publication",
+    "pluralName": "publications",
+    "displayName": "Publication"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "repeatable": false,
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "authors": {
+      "type": "json"
+    },
+    "year": {
+      "type": "integer",
+      "min": 1900,
+      "max": 2200
+    },
+    "topic": {
+      "type": "string"
+    },
+    "programme": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::programme.programme"
+    },
+    "geography": {
+      "type": "json"
+    },
+    "documentType": {
+      "type": "enumeration",
+      "enum": ["journal-article", "report", "policy-brief", "thesis", "other"]
+    },
+    "doi": {
+      "type": "string"
+    },
+    "pubmedId": {
+      "type": "string"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@apin/cms",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Private APIN editorial CMS",
+  "engines": {
+    "node": ">=22 <=26"
+  },
+  "scripts": {
+    "dev": "strapi develop",
+    "build": "strapi build",
+    "start": "strapi start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@strapi/strapi": "5.63.0",
+    "@strapi/utils": "5.63.0",
+    "pg": "8.23.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.3",
+    "styled-components": "6.1.19"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

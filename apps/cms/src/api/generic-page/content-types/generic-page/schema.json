@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "generic_pages",
+  "info": {
+    "singularName": "generic-page",
+    "pluralName": "generic-pages",
+    "displayName": "Generic page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "repeatable": false,
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "blocks": {
+      "type": "blocks"
+    }
+  }
+}

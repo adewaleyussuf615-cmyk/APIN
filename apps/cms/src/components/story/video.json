@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_story_videos",
+  "info": {
+    "displayName": "Video"
+  },
+  "options": {},
+  "attributes": {
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["videos"]
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "posterAltText": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "text"
+    },
+    "transcript": {
+      "type": "text"
+    }
+  }
+}

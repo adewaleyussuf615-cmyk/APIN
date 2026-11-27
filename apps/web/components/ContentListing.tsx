@@ -1,0 +1,6 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { ContentPage, cover, excerpt, sectionName } from '@/lib/content';
+export function ContentListing({items,lite,variant='rows'}:{items:ContentPage[];lite:boolean;variant?:'tiles'|'rows'}){
+ return <div className={'reference-list '+variant}>{items.map(p=><article className="reference-card" key={p.route}><Link href={p.route}>{!lite&&cover(p)&&<Image src={cover(p)!} alt={p.blocks.find(b=>b.type==='image')?.alt||p.title} width={800} height={533} sizes={variant==='tiles'?'(max-width: 700px) 100vw, 33vw':'(max-width: 700px) 100vw, 300px'}/>}<div className="reference-card-copy"><span className="content-kind">{p.route.startsWith('/research/publications/')?'Publication':sectionName(p.route)}</span><h2>{p.title}</h2>{variant==='rows'&&<p>{excerpt(p).slice(0,210)}{excerpt(p).length>210?'…':''}</p>}{variant==='rows'&&p.date&&<time dateTime={p.date}>{new Date(p.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>}</div>{variant==='tiles'&&<svg className="tile-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 5C8 2 4 3 1 4v16c4-2 8-1 11 1 3-2 7-3 11-1V4c-3-1-7-2-11 1Zm0 0v16"/></svg>}</Link></article>)}</div>;
+}

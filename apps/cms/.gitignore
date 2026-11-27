@@ -1,0 +1,7 @@
+.cache/
+.env
+.tmp/
+build/
+dist/
+node_modules/
+types/generated/

@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "research_studies",
+  "info": {
+    "singularName": "research-study",
+    "pluralName": "research-studies",
+    "displayName": "Research study"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "repeatable": false,
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "researchQuestion": {
+      "type": "text",
+      "required": true
+    },
+    "investigators": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::investigator.investigator"
+    },
+    "methodology": {
+      "type": "blocks"
+    },
+    "location": {
+      "type": "string"
+    },
+    "partners": {
+      "type": "json"
+    },
+    "funder": {
+      "type": "string"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["planned", "active", "completed", "suspended"],
+      "default": "planned",
+      "required": true
+    },
+    "publications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::publication.publication"
+    }
+  }
+}

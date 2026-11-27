@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "innovations",
+  "info": {
+    "singularName": "innovation",
+    "pluralName": "innovations",
+    "displayName": "Innovation"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "repeatable": false,
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "problem": {
+      "type": "blocks"
+    },
+    "solution": {
+      "type": "blocks"
+    },
+    "howItWorks": {
+      "type": "blocks"
+    },
+    "deployment": {
+      "type": "blocks"
+    },
+    "results": {
+      "type": "blocks"
+    },
+    "scalability": {
+      "type": "blocks"
+    },
+    "partnershipOpportunity": {
+      "type": "blocks"
+    }
+  }
+}

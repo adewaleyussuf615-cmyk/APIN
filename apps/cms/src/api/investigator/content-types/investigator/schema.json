@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "investigators",
+  "info": {
+    "singularName": "investigator",
+    "pluralName": "investigators",
+    "displayName": "Investigator"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "repeatable": false,
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "role": {
+      "type": "string",
+      "required": true
+    },
+    "bio": {
+      "type": "blocks"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "photoAltText": {
+      "type": "string"
+    },
+    "themes": {
+      "type": "json"
+    },
+    "publications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::publication.publication"
+    },
+    "profileConsent": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}

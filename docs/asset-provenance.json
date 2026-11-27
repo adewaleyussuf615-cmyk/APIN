@@ -1,0 +1,38 @@
+[
+  {
+    "name": "community",
+    "width": 2560,
+    "height": 1707,
+    "source": "https://apin.org.ng/wp-content/uploads/2026/09/APIN_Hero_Community_Sensitization-scaled.jpg"
+  },
+  {
+    "name": "maternal",
+    "width": 2500,
+    "height": 1667,
+    "source": "https://apin.org.ng/wp-content/uploads/2026/09/APIN_Hero_Maternal_Care.jpg"
+  },
+  {
+    "name": "outreach",
+    "width": 2560,
+    "height": 1707,
+    "source": "https://apin.org.ng/wp-content/uploads/2026/09/APIN_Hero_Community_Outreach.jpg-scaled.jpg"
+  },
+  {
+    "name": "partner",
+    "width": 1919,
+    "height": 1080,
+    "source": "https://apin.org.ng/wp-content/uploads/2026/09/NCDC_DG_Shaking-Hands.jpg"
+  },
+  {
+    "name": "research",
+    "width": 1919,
+    "height": 1080,
+    "source": "https://apin.org.ng/wp-content/uploads/2026/09/Research-Presentation_Poster-Session.jpg"
+  },
+  {
+    "name": "symposium",
+    "width": 2560,
+    "height": 1707,
+    "source": "https://apin.org.ng/wp-content/uploads/2026/09/APIN_Hero_CEO_25th_Symposium-scaled.jpg"
+  }
+]

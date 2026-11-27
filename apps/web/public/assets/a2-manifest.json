@@ -1,0 +1,90 @@
+{
+  "pack": "APIN A2 starter asset pack",
+  "folders": [
+    "brand",
+    "hero",
+    "stories",
+    "people",
+    "banners",
+    "video",
+    "icons",
+    "docs"
+  ],
+  "ready_for_A2": true,
+  "notes": [
+    "Uses real APIN imagery supplied in the conversation.",
+    "Careers banners are included from the previously collected APIN career pack.",
+    "Official logo should be copied from the existing APIN redesign repository.",
+    "Leadership portraits and documents remain to be staged."
+  ],
+  "files": [
+    {
+      "path": "ASSET_MAP.md",
+      "bytes": 980
+    },
+    {
+      "path": "banners/internships-original.jpg",
+      "bytes": 411506
+    },
+    {
+      "path": "banners/internships.webp",
+      "bytes": 65736
+    },
+    {
+      "path": "banners/vacancies-original.jpg",
+      "bytes": 614970
+    },
+    {
+      "path": "banners/vacancies.webp",
+      "bytes": 122020
+    },
+    {
+      "path": "banners/volunteers.webp",
+      "bytes": 85788
+    },
+    {
+      "path": "brand/README.txt",
+      "bytes": 666
+    },
+    {
+      "path": "docs/README.txt",
+      "bytes": 90
+    },
+    {
+      "path": "hero/anniversary-gala.png",
+      "bytes": 336376
+    },
+    {
+      "path": "hero/community-outreach.jpg",
+      "bytes": 109442
+    },
+    {
+      "path": "hero/public-health-excellence.jpg",
+      "bytes": 81841
+    },
+    {
+      "path": "icons/README.txt",
+      "bytes": 81
+    },
+    {
+      "path": "people/README.txt",
+      "bytes": 138
+    },
+    {
+      "path": "stories/international-womens-day.jpg",
+      "bytes": 54231
+    },
+    {
+      "path": "stories/legacy-book-launch.png",
+      "bytes": 346697
+    },
+    {
+      "path": "stories/world-blood-donor-day.jpg",
+      "bytes": 665147
+    },
+    {
+      "path": "video/README.txt",
+      "bytes": 60
+    }
+  ]
+}

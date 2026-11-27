@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <main className="shell inside-content"><p className="eyebrow">APIN</p><h1>We couldn’t find that page.</h1><p>Explore our new website to find the information you need.</p><Link className="pill" href="/">Go to homepage</Link> <Link className="pill outline" href="/search">Search APIN</Link></main>}

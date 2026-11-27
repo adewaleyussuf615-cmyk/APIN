@@ -1,7 +1,25 @@
 node_modules/
 .next/
-.env
-.env.local
 dist/
 build/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
 *.log
+.DS_Store
+.cache/
+.tmp/
+coverage/
+
+# Local design originals and generated intermediates
+source-assets/
+docs/design-before-reference-correction/
+apps/web/public/assets/publication-covers/*.png
+.vercel/
+*.pem
+*.key
+
+.strapi/
+.strapi-updater.json
+apps/web/package-lock.json
