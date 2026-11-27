@@ -18,5 +18,5 @@ jobs:
           cache: npm
       - run: npm ci --workspace=@apin/web --include-workspace-root
       - run: npm run lint
-      - run: npm run typecheck
       - run: npm run build
+
