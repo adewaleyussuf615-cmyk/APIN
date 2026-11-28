@@ -3,5 +3,314 @@
   "heroLineTwo": "Transforming lives.",
   "heroIntro": "Strengthening healthcare delivery, accelerating disease control and building resilient health systems in Nigeria.",
   "aboutIntro": "APIN Public Health Initiatives is a Nigerian non-governmental organisation dedicated to strengthening healthcare delivery, accelerating disease control and building resilient health systems.",
-  "heroCaption": "Reaching communities with care. Photograph from APIN Public Health Initiatives."
+  "heroCaption": "Reaching communities with care. Photograph from APIN Public Health Initiatives.",
+  "navigation": [
+    {
+      "name": "Who we are",
+      "links": [
+        {
+          "label": "About APIN",
+          "href": "about"
+        },
+        {
+          "label": "Our story",
+          "href": "our-story-2"
+        },
+        {
+          "label": "Vision, mission & values",
+          "href": "vision-mission-values-3"
+        },
+        {
+          "label": "Executive leadership",
+          "href": "executives"
+        },
+        {
+          "label": "Board of directors",
+          "href": "board_of_directors"
+        }
+      ],
+      "image": "partner",
+      "feature": "A shared commitment to better health",
+      "href": "our-story-2",
+      "alt": "APIN's people and public health work"
+    },
+    {
+      "name": "What we do",
+      "links": [
+        {
+          "label": "Our expertise",
+          "href": "our-expertise-2"
+        },
+        {
+          "label": "Research hub",
+          "href": "research"
+        },
+        {
+          "label": "Research & ethics",
+          "href": "apin-institutional-review-board"
+        },
+        {
+          "label": "Public health articles",
+          "href": "apin-articles"
+        }
+      ],
+      "image": "maternal",
+      "feature": "Quality care, closer to communities",
+      "href": "our-expertise-2",
+      "alt": "APIN's people and public health work"
+    },
+    {
+      "name": "Our impact",
+      "links": [
+        {
+          "label": "Our impact",
+          "href": "impact"
+        },
+        {
+          "label": "Success stories",
+          "href": "success-stories"
+        },
+        {
+          "label": "Our activities in photos",
+          "href": "our-activities-in-photos"
+        }
+      ],
+      "image": "outreach",
+      "feature": "People at the heart of public health",
+      "href": "success-stories",
+      "alt": "APIN's people and public health work"
+    },
+    {
+      "name": "Work with us",
+      "links": [
+        {
+          "label": "Careers",
+          "href": "apin-careers"
+        },
+        {
+          "label": "Partner with APIN",
+          "href": "partner"
+        }
+      ],
+      "image": "research",
+      "feature": "Bring your expertise. Make a difference.",
+      "href": "apin-careers",
+      "alt": "APIN's people and public health work"
+    },
+    {
+      "name": "News & events",
+      "links": [
+        {
+          "label": "Latest news",
+          "href": "apin-news"
+        },
+        {
+          "label": "Events",
+          "href": "events"
+        }
+      ],
+      "image": "symposium",
+      "feature": "Ideas and conversations that move health forward",
+      "href": "apin-news",
+      "alt": "APIN's people and public health work"
+    },
+    {
+      "name": "Stories & insights",
+      "links": [
+        {
+          "label": "Success stories",
+          "href": "success-stories"
+        },
+        {
+          "label": "Articles",
+          "href": "apin-articles"
+        }
+      ],
+      "image": "community",
+      "feature": "From our communities, in their voices",
+      "href": "success-stories",
+      "alt": "APIN's people and public health work"
+    },
+    {
+      "name": "Resources",
+      "links": [
+        {
+          "label": "Resource library",
+          "href": "resources"
+        },
+        {
+          "label": "Newsletters",
+          "href": "apin-newsletter"
+        },
+        {
+          "label": "Research articles",
+          "href": "apin-articles"
+        },
+        {
+          "label": "Frequently asked questions",
+          "href": "faq"
+        }
+      ],
+      "image": "research",
+      "feature": "Knowledge that strengthens practice",
+      "href": "apin-articles",
+      "alt": "APIN's people and public health work"
+    }
+  ],
+  "features": [
+    {
+      "title": "Bringing quality care closer to communities.",
+      "body": "APIN strengthens healthcare delivery and expands access to quality care in underserved communities across Nigeria.",
+      "image": "maternal",
+      "alt": "A healthcare worker consulting with a mother and baby at an APIN-supported health facility.",
+      "href": "our-expertise-2",
+      "label": "Community health"
+    },
+    {
+      "title": "Evidence that moves public health forward.",
+      "body": "Scientific research, clinical trials and bioethical oversight help translate knowledge into better public health practice.",
+      "image": "research",
+      "alt": "Researchers and stakeholders discussing a scientific poster at an APIN event.",
+      "href": "apin-institutional-review-board",
+      "label": "Research in action"
+    },
+    {
+      "title": "Listening, learning and working together.",
+      "body": "Strong relationships with communities are central to making quality healthcare more accessible.",
+      "image": "community",
+      "alt": "A health educator speaking with community members gathered beneath a tree.",
+      "href": "success-stories",
+      "label": "Community voices"
+    }
+  ],
+  "news": [
+    {
+      "title": "APIN appoints Dr. Jay Osi Samuels as Chief Executive Officer",
+      "category": "News",
+      "image": "/assets/migrated/d59c47ca69f810.webp",
+      "href": "news/apin-public-health-initiatives-announces-executive-leadership-transition-appoints-dr-jay-osi-samuels-as-new-ceo",
+      "alt": "Dr. Jay Osi Samuels - CEO-APIN",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "APIN Commemorates World Tuberculosis Day In Abuja and Benue States!",
+      "category": "News",
+      "image": "/assets/migrated/2255a982cc6dd9.webp",
+      "href": "news/apin-commemorates",
+      "alt": "APIN Commemorates World Tuberculosis Day In Abuja and Benue States!",
+      "date": "2025-03-25"
+    },
+    {
+      "title": "Cervical Cancer Awareness: APIN Visits Apo Fish Market In Abuja",
+      "category": "News",
+      "image": "/assets/migrated/abd023e4525bec.webp",
+      "href": "news/new-mission",
+      "alt": "Cervical Cancer Awareness: APIN Visits Apo Fish Market In Abuja",
+      "date": "2025-01-22"
+    },
+    {
+      "title": "APIN Welcomes New Board Chairman!",
+      "category": "News",
+      "image": "/assets/migrated/f8db14be105bfc.webp",
+      "href": "news/help-the-comunity",
+      "alt": "APIN Welcomes New Board Chairman!",
+      "date": "2025-01-05"
+    }
+  ],
+  "heroImage": "outreach",
+  "heroAlt": "APIN outreach workers speaking with a woman outside her home in a rural community.",
+  "heroActionLabel": "Our stories",
+  "heroActionHref": "success-stories",
+  "aboutHeading": "Who we are",
+  "aboutActionLabel": "Learn more about APIN",
+  "aboutActionHref": "our-story-2",
+  "featureActionLabel": "Explore the story",
+  "reachEyebrow": "Rooted in Nigeria",
+  "reachLineOne": "Local knowledge.",
+  "reachLineTwo": "Lasting change.",
+  "reachIntro": "Working with communities, healthcare workers and partners to strengthen public health systems.",
+  "reachActionLabel": "Explore our work",
+  "reachActionHref": "our-expertise-2",
+  "mapCaption": "Nigeria · Our home, our commitment",
+  "videoImage": "symposium",
+  "videoAlt": "APIN's public health symposium, bringing together delegates and public health leaders.",
+  "videoEyebrow": "APIN at 25",
+  "videoLineOne": "A journey of purpose.",
+  "videoLineTwo": "A future of possibility.",
+  "videoIntro": "In June 2026, APIN marked 25 years of public health work in Nigeria with a symposium, the launch of Catalysts of Impact and a Silver Impact Gala in Abuja.",
+  "videoActionLabel": "Watch APIN on YouTube",
+  "videoUrl": "https://www.youtube.com/channel/UCuZz59pjNHNsU2nJ0SNQ_sg",
+  "newsHeading": "What’s happening at APIN",
+  "newsIntro": "From our communities to the conversations shaping public health. Discover the people, partnerships and ideas behind our work.",
+  "newsActionLabel": "Explore our news",
+  "newsActionHref": "apin-news",
+  "teamHeading": "Join our team",
+  "teamIntro": "Bring your experience, curiosity and commitment to public health. Explore opportunities to work with APIN.",
+  "teamActionLabel": "Work with us",
+  "teamActionHref": "apin-careers",
+  "teamImage": "research",
+  "teamAlt": "APIN researchers and public health professionals working together.",
+  "partnerHeading": "Become a partner",
+  "partnerIntro": "Connect with APIN to explore how we can work together to strengthen healthcare and expand access to quality care.",
+  "partnerActionLabel": "Partner with us",
+  "partnerActionHref": "partner",
+  "partnerImage": "partner",
+  "partnerAlt": "APIN leaders meeting with public health partners.",
+  "footerIntro": "Strengthening health systems, driving disease control and expanding access to quality healthcare in underserved communities.",
+  "officeHeading": "Corporate headquarters",
+  "officeAddress": "Plot 1551, APO Resettlement,\nZone E, APO, FCT, Abuja",
+  "officeActionLabel": "Office details & enquiries",
+  "officeActionHref": "contact-apin",
+  "connectHeading": "Connect",
+  "connectIntro": "Stay informed about APIN’s work, research and public health updates.",
+  "connectActionLabel": "Read our newsletters",
+  "connectActionHref": "apin-newsletter",
+  "linkedinUrl": "https://www.linkedin.com/company/apinnigeria/",
+  "xUrl": "https://x.com/apinnigeria",
+  "instagramUrl": "https://www.instagram.com/apinnigeria/",
+  "youtubeUrl": "https://www.youtube.com/channel/UCuZz59pjNHNsU2nJ0SNQ_sg",
+  "footerPrimary": [
+    {
+      "label": "About APIN",
+      "href": "our-story-2"
+    },
+    {
+      "label": "Our expertise",
+      "href": "our-expertise-2"
+    },
+    {
+      "label": "Partner with us",
+      "href": "partner"
+    },
+    {
+      "label": "Careers",
+      "href": "apin-careers"
+    },
+    {
+      "label": "Contact us",
+      "href": "contact-apin"
+    }
+  ],
+  "footerSecondary": [
+    {
+      "label": "Research & articles",
+      "href": "apin-articles"
+    },
+    {
+      "label": "News",
+      "href": "apin-news"
+    },
+    {
+      "label": "Events",
+      "href": "events"
+    },
+    {
+      "label": "Newsletters",
+      "href": "apin-newsletter"
+    },
+    {
+      "label": "Institutional Review Board",
+      "href": "apin-institutional-review-board"
+    }
+  ]
 }

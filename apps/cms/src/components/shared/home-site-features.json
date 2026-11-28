@@ -1,0 +1,42 @@
+{
+  "collectionName": "cmp_home_site_features",
+  "info": {
+    "displayName": "features"
+  },
+  "attributes": {
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "text",
+      "required": true
+    },
+    "imageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageUploadAltText": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "text",
+      "required": true
+    },
+    "href": {
+      "type": "text",
+      "required": true
+    },
+    "label": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

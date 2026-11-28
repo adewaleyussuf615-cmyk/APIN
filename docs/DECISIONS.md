@@ -1,17 +1,8 @@
-# Technical and Brand Decisions
+# Technical and brand decisions
 
-## Confirmed
-
-- Framework: Next.js App Router with TypeScript and Tailwind CSS.
-- CMS: Strapi.
-- Database: PostgreSQL.
-- Search: Meilisearch behind `lib/search.ts`.
-- Hosting target: AWS af-south-1.
-- Monorepo: npm workspaces.
-
-## Awaiting confirmation before A2
-
-- Brand colours and primary/accent hex values.
-- Heading and body font families.
-- Logo variants and official favicon/OG artwork.
-- Confirmed final copy for the positioning line and mission paragraph.
+- Next.js App Router/TypeScript, Strapi and PostgreSQL in npm workspaces.
+- APIN branding with the FHI360-inspired page layouts reviewed during implementation.
+- Public preview on Vercel, using the migrated local content snapshot.
+- CMS and database prepared locally; AWS connection explicitly deferred.
+- Local content search/filtering implemented. Dedicated search infrastructure and advanced platform features belong to later milestones.
+- User's delivery timeline: 6–8 weeks. Institutional content approval and formal acceptance are tracked separately in PHASE-A-ACCEPTANCE.md.

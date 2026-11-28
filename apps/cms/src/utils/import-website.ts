@@ -12,6 +12,8 @@ export async function importWebsite(strapi: Core.Strapi){
   added++;
  }
  const existingHome=await strapi.documents('api::website-home.website-home').findMany({status:'draft',limit:1});
+ const homeDefaults=JSON.parse(fs.readFileSync(path.resolve('../web/content/home.json'),'utf8'));
+ if(existingHome.length){const current=await strapi.documents('api::website-home.website-home').findOne({documentId:existingHome[0].documentId,status:'draft',populate:'*'});const additions=Object.fromEntries(Object.entries(homeDefaults).filter(([k])=>current && (Reflect.get(current,k)==null || (Array.isArray(Reflect.get(current,k)) && Reflect.get(current,k).length===0))));if(Object.keys(additions).length)await strapi.documents('api::website-home.website-home').update({documentId:existingHome[0].documentId,data:additions});}
  if(!existingHome.length){const home=JSON.parse(fs.readFileSync(path.resolve('../web/content/home.json'),'utf8'));await strapi.documents('api::website-home.website-home').create({status:'draft',data:{...home,metadata:{owner:'Unassigned — APIN review required',approvalStatus:'draft',purpose:'Institutional homepage'}}});}
  strapi.log.info('Website migration: '+added+' new draft pages. Existing records preserved. Nothing published.');
 }

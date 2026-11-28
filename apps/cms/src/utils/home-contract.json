@@ -1,0 +1,106 @@
+{
+  "heroLineOne": true,
+  "heroLineTwo": true,
+  "heroIntro": true,
+  "aboutIntro": true,
+  "heroCaption": true,
+  "navigation": [
+    {
+      "name": true,
+      "links": [
+        {
+          "label": true,
+          "href": true
+        }
+      ],
+      "image": true,
+      "feature": true,
+      "href": true,
+      "alt": true
+    }
+  ],
+  "features": [
+    {
+      "title": true,
+      "body": true,
+      "image": true,
+      "alt": true,
+      "href": true,
+      "label": true
+    }
+  ],
+  "news": [
+    {
+      "title": true,
+      "category": true,
+      "image": true,
+      "href": true,
+      "alt": true,
+      "date": true
+    }
+  ],
+  "heroImage": true,
+  "heroAlt": true,
+  "heroActionLabel": true,
+  "heroActionHref": true,
+  "aboutHeading": true,
+  "aboutActionLabel": true,
+  "aboutActionHref": true,
+  "featureActionLabel": true,
+  "reachEyebrow": true,
+  "reachLineOne": true,
+  "reachLineTwo": true,
+  "reachIntro": true,
+  "reachActionLabel": true,
+  "reachActionHref": true,
+  "mapCaption": true,
+  "videoImage": true,
+  "videoAlt": true,
+  "videoEyebrow": true,
+  "videoLineOne": true,
+  "videoLineTwo": true,
+  "videoIntro": true,
+  "videoActionLabel": true,
+  "videoUrl": true,
+  "newsHeading": true,
+  "newsIntro": true,
+  "newsActionLabel": true,
+  "newsActionHref": true,
+  "teamHeading": true,
+  "teamIntro": true,
+  "teamActionLabel": true,
+  "teamActionHref": true,
+  "teamImage": true,
+  "teamAlt": true,
+  "partnerHeading": true,
+  "partnerIntro": true,
+  "partnerActionLabel": true,
+  "partnerActionHref": true,
+  "partnerImage": true,
+  "partnerAlt": true,
+  "footerIntro": true,
+  "officeHeading": true,
+  "officeAddress": true,
+  "officeActionLabel": true,
+  "officeActionHref": true,
+  "connectHeading": true,
+  "connectIntro": true,
+  "connectActionLabel": true,
+  "connectActionHref": true,
+  "linkedinUrl": true,
+  "xUrl": true,
+  "instagramUrl": true,
+  "youtubeUrl": true,
+  "footerPrimary": [
+    {
+      "label": true,
+      "href": true
+    }
+  ],
+  "footerSecondary": [
+    {
+      "label": true,
+      "href": true
+    }
+  ]
+}

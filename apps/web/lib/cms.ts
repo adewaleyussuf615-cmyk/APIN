@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { pages as snapshot, type ContentPage } from './content';
 import homeSnapshot from '@/content/home.json';
 export type HomeContent = typeof homeSnapshot;
-export const getSiteContent = cache(async ():Promise<{pages:ContentPage[];home:HomeContent|null}> => {
+export const getSiteContent = cache(async ():Promise<{pages:ContentPage[];home:HomeContent|null;media?:{path:string;mime:string}[]}> => {
  if(process.env.APIN_CONTENT_SOURCE!=='cms') return {pages:snapshot,home:homeSnapshot};
  const base=process.env.CMS_URL,token=process.env.CMS_READ_TOKEN;
  if(!base||!token)throw new Error('CMS mode requires CMS_URL and CMS_READ_TOKEN.');

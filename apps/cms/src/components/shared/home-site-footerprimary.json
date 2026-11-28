@@ -1,0 +1,16 @@
+{
+  "collectionName": "cmp_home_site_footerprimary",
+  "info": {
+    "displayName": "footerPrimary"
+  },
+  "attributes": {
+    "label": {
+      "type": "text",
+      "required": true
+    },
+    "href": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

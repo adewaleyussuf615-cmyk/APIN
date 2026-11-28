@@ -26,6 +26,17 @@
     },
     "href": {
       "type": "string"
+    },
+    "upload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "uploadAltText": {
+      "type": "string"
     }
   }
 }

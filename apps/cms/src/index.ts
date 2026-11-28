@@ -90,6 +90,10 @@ function assertImageAltText(
       }
     }
 
+    if (String(attribute.type) === "component" && Array.isArray(value)) {
+      const component = strapi.components[attribute.component as keyof typeof strapi.components];
+      if(component) for(const item of value) if(isRecord(item)) assertImageAltText(strapi,component.attributes,item,path);
+    }
     if (String(attribute.type) === "component" && isRecord(value)) {
       const componentUid = attribute.component;
       if (typeof componentUid === "string") {
@@ -173,9 +177,24 @@ function assertPublishable(
     if (document.route.startsWith('/stories/') && document.consentConfirmed !== true) throw new errors.ValidationError('Confirm story consent before publishing.');
     if (Array.isArray(document.contentBlocks)) for (const block of document.contentBlocks) {
       if (!isRecord(block)) continue;
-      if (block.type === 'image' && (typeof block.src !== 'string' || !block.src.startsWith('/assets/') || !isPresent(block.alt))) throw new errors.ValidationError('Images require a local /assets/ path and alternative text.');
-      if (block.type === 'link' && (typeof block.href !== 'string' || !/^(\/(?!\/)|https:\/\/|mailto:|tel:|#)/.test(block.href))) throw new errors.ValidationError('Use a safe internal or HTTPS link.');
+      if (block.type === 'image' && !isPresent(block.upload) && (typeof block.src !== 'string' || !block.src.startsWith('/assets/') || !isPresent(block.alt))) throw new errors.ValidationError('Images require a local /assets/ path and alternative text.');
+      if (block.type === 'link' && !isPresent(block.upload) && (typeof block.href !== 'string' || !/^(\/(?!\/)|https:\/\/|mailto:|tel:|#)/.test(block.href))) throw new errors.ValidationError('Use a safe internal or HTTPS link.');
     }
+  }
+
+  if (uid === 'api::website-home.website-home') {
+    const validate = (value: Record<string, unknown>): void => {
+      for (const [key, item] of Object.entries(value)) {
+        if (Array.isArray(item)) { for (const child of item) if (isRecord(child)) validate(child); }
+        if (typeof item !== 'string') continue;
+        if (/href$|url$/i.test(key) && (!/^(\/(?!\/)|https:\/\/|mailto:|tel:|#|[a-z0-9][a-z0-9/_-]*$)/i.test(item) || /^https:\/\/(www\.)?apin\.org\.ng(?:[/:?#]|$)/i.test(item))) throw new errors.ValidationError('Homepage links must be safe and use the rebuilt pages for APIN content.');
+        if (key === 'image' || key.endsWith('Image')) {
+          const alt = key === 'image' ? 'alt' : key.replace(/Image$/, 'Alt');
+          if (!isPresent(value[key+'Upload']) && (!isPresent(value[alt]) || !/^(\/assets\/|[a-z0-9_-]+$)/i.test(item))) throw new errors.ValidationError('Homepage images require a local image and alternative text.');
+        }
+      }
+    };
+    validate(document);
   }
   assertImageAltText(strapi, contentType.attributes, document);
 }
@@ -298,10 +317,9 @@ export default {
         throw new errors.ForbiddenError("Only an Approver can publish content.");
       }
 
-      const document = await strapi.documents(context.uid).findOne({
-        documentId: context.params.documentId,
-        status: "draft",
-        populate: "*",
+      const document = await strapi.db.query(context.uid).findOne({
+        where: { documentId: context.params.documentId, publishedAt: null },
+        populate: context.uid === 'api::website-home.website-home' ? {metadata:true,navigation:{populate:['links','imageUpload']},features:{populate:['imageUpload']},news:{populate:['imageUpload']},footerPrimary:true,footerSecondary:true,heroImageUpload:true,videoImageUpload:true,teamImageUpload:true,partnerImageUpload:true} : context.uid === 'api::website-page.website-page' ? {metadata:true,contentBlocks:{populate:['upload']}} : '*',
       });
       if (!document) {
         throw new errors.ValidationError("The draft could not be found for publication.");

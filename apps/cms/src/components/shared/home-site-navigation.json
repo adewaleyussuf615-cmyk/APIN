@@ -1,0 +1,45 @@
+{
+  "collectionName": "cmp_home_site_navigation",
+  "info": {
+    "displayName": "navigation"
+  },
+  "attributes": {
+    "name": {
+      "type": "text",
+      "required": true
+    },
+    "links": {
+      "type": "component",
+      "component": "shared.home-navigation-links",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "image": {
+      "type": "text",
+      "required": true
+    },
+    "imageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageUploadAltText": {
+      "type": "string"
+    },
+    "feature": {
+      "type": "text",
+      "required": true
+    },
+    "href": {
+      "type": "text",
+      "required": true
+    },
+    "alt": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

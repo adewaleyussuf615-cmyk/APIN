@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const { createStrapi } = require('@strapi/strapi');
 
 async function main() {
@@ -8,6 +9,7 @@ async function main() {
   const app = await createStrapi({ appDir: process.cwd(), distDir: path.join(process.cwd(), 'dist') }).load();
   const documents = app.documents('api::website-page.website-page');
   const created = [];
+  const uploaded = [];
   const as = (code, callback) => app.requestContext.run({ state: { user: { roles: [{ code }] } } }, callback);
   const checks = [];
   try {
@@ -35,9 +37,34 @@ async function main() {
     await as('apin-approver', () => documents.update({ documentId: draft.documentId, data: { contentBlocks: [{ type: 'image', src: '/assets/test.webp', alt: '' }] } }));
     await assert.rejects(() => as('apin-approver', () => documents.publish({ documentId: draft.documentId })), /alternative text/);
     checks.push('Image without alternative text cannot publish');
+    const filepath = path.resolve('../web/public/assets/official/logo.webp');
+    const files = await app.plugin('upload').service('upload').upload({data:{},files:{filepath,originalFilename:'phase-a-test.webp',mimetype:'image/webp',size:fs.statSync(filepath).size}});
+    uploaded.push(...files);
+    const file = files[0], mediaRoute = file.url.replace('/uploads/','/cms-media/');
+    await as('apin-approver', () => documents.update({documentId:draft.documentId,data:{contentBlocks:[{type:'image',upload:file.id,uploadAltText:'Temporary APIN logo test'}]}}));
+    ctx=context(); await controller.index(ctx); assert(!ctx.body.media.some(m=>m.path===mediaRoute));
+    await as('apin-approver',()=>documents.publish({documentId:draft.documentId}));
+    ctx=context(); await controller.index(ctx);
+    const published=ctx.body.pages.find(p=>p.route===data.route);
+    assert.equal(published.blocks[0].src,mediaRoute); assert.equal(published.blocks[0].alt,'Temporary APIN logo test');
+    assert(ctx.body.media.some(m=>m.path===mediaRoute && m.mime==='image/webp'));
+    await as('apin-approver',()=>documents.unpublish({documentId:draft.documentId}));
+    ctx=context(); await controller.index(ctx); assert(!ctx.body.media.some(m=>m.path===mediaRoute));
+    checks.push('Real upload is exposed only while its approved page is published');
+    const contract=require('../src/utils/home-contract.json');
+    const populate=shape=>Object.fromEntries(Object.entries(shape).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,{populate:populate(v[0])}]));
+    const homes=await app.documents('api::website-home.website-home').findMany({status:'draft',populate:populate(contract)});
+    const inspect=(v,shape)=>{for(const [k,def] of Object.entries(shape)){if(Array.isArray(def)){assert(v[k]?.length,'Missing homepage list '+k);v[k].forEach(item=>inspect(item,def[0]));}else assert.equal(typeof v[k],'string','Missing homepage field '+k);}};
+    assert.equal(homes.length,1);inspect(homes[0],contract);
+    checks.push('Every homepage content field and nested navigation list is populated');
+    const {project}=require('../dist/src/api/website-page/controllers/site-content.js');
+    const projected=project({image:'old',alt:'Old alt',imageUpload:{url:'/uploads/new.webp',mime:'image/webp'},imageUploadAltText:'New alt'},{image:true,alt:true},[]);
+    assert.equal(projected.image,'/cms-media/new.webp'); assert.equal(projected.alt,'New alt');
+    checks.push('Uploaded homepage image keeps its replacement alternative text');
     console.log(JSON.stringify({ passed: checks }, null, 2));
   } finally {
     for (const documentId of created) await documents.delete({ documentId });
+    for (const file of uploaded) await app.plugin('upload').service('upload').remove(file);
     await app.destroy();
   }
 }

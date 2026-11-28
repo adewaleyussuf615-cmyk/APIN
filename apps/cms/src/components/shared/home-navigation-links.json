@@ -1,0 +1,16 @@
+{
+  "collectionName": "cmp_home_navigation_links",
+  "info": {
+    "displayName": "links"
+  },
+  "attributes": {
+    "label": {
+      "type": "text",
+      "required": true
+    },
+    "href": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

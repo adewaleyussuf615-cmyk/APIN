@@ -34,6 +34,289 @@
     "heroCaption": {
       "type": "text",
       "required": true
+    },
+    "navigation": {
+      "type": "component",
+      "component": "shared.home-site-navigation",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.home-site-features",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "news": {
+      "type": "component",
+      "component": "shared.home-site-news",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "heroImage": {
+      "type": "text",
+      "required": true
+    },
+    "heroImageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroImageUploadAltText": {
+      "type": "string"
+    },
+    "heroAlt": {
+      "type": "text",
+      "required": true
+    },
+    "heroActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "heroActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "aboutHeading": {
+      "type": "text",
+      "required": true
+    },
+    "aboutActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "aboutActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "featureActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "reachEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "reachLineOne": {
+      "type": "text",
+      "required": true
+    },
+    "reachLineTwo": {
+      "type": "text",
+      "required": true
+    },
+    "reachIntro": {
+      "type": "text",
+      "required": true
+    },
+    "reachActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "reachActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "mapCaption": {
+      "type": "text",
+      "required": true
+    },
+    "videoImage": {
+      "type": "text",
+      "required": true
+    },
+    "videoImageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "videoImageUploadAltText": {
+      "type": "string"
+    },
+    "videoAlt": {
+      "type": "text",
+      "required": true
+    },
+    "videoEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "videoLineOne": {
+      "type": "text",
+      "required": true
+    },
+    "videoLineTwo": {
+      "type": "text",
+      "required": true
+    },
+    "videoIntro": {
+      "type": "text",
+      "required": true
+    },
+    "videoActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "videoUrl": {
+      "type": "text",
+      "required": true
+    },
+    "newsHeading": {
+      "type": "text",
+      "required": true
+    },
+    "newsIntro": {
+      "type": "text",
+      "required": true
+    },
+    "newsActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "newsActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "teamHeading": {
+      "type": "text",
+      "required": true
+    },
+    "teamIntro": {
+      "type": "text",
+      "required": true
+    },
+    "teamActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "teamActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "teamImage": {
+      "type": "text",
+      "required": true
+    },
+    "teamImageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "teamImageUploadAltText": {
+      "type": "string"
+    },
+    "teamAlt": {
+      "type": "text",
+      "required": true
+    },
+    "partnerHeading": {
+      "type": "text",
+      "required": true
+    },
+    "partnerIntro": {
+      "type": "text",
+      "required": true
+    },
+    "partnerActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "partnerActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "partnerImage": {
+      "type": "text",
+      "required": true
+    },
+    "partnerImageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "partnerImageUploadAltText": {
+      "type": "string"
+    },
+    "partnerAlt": {
+      "type": "text",
+      "required": true
+    },
+    "footerIntro": {
+      "type": "text",
+      "required": true
+    },
+    "officeHeading": {
+      "type": "text",
+      "required": true
+    },
+    "officeAddress": {
+      "type": "text",
+      "required": true
+    },
+    "officeActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "officeActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "connectHeading": {
+      "type": "text",
+      "required": true
+    },
+    "connectIntro": {
+      "type": "text",
+      "required": true
+    },
+    "connectActionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "connectActionHref": {
+      "type": "text",
+      "required": true
+    },
+    "linkedinUrl": {
+      "type": "text",
+      "required": true
+    },
+    "xUrl": {
+      "type": "text",
+      "required": true
+    },
+    "instagramUrl": {
+      "type": "text",
+      "required": true
+    },
+    "youtubeUrl": {
+      "type": "text",
+      "required": true
+    },
+    "footerPrimary": {
+      "type": "component",
+      "component": "shared.home-site-footerprimary",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "footerSecondary": {
+      "type": "component",
+      "component": "shared.home-site-footersecondary",
+      "repeatable": true,
+      "required": true,
+      "min": 1
     }
   }
 }

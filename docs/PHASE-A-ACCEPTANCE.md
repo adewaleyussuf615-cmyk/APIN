@@ -1,34 +1,32 @@
 # Phase A acceptance register
 
-Status: local CMS integration prepared; Phase A is not yet formally accepted.
+Updated 28 November 2026. Local website/CMS development is ready for review. Formal Phase A acceptance remains pending APIN review. AWS is excluded by the project owner's instruction.
 
-## Verified implementation
+## Implemented and checked
 
-- Public site has 233 content records and 106 distinct publication records, with local images and documents.
-- Route audit: 235 routes, zero failures, missing route returns 404.
-- Strapi runs locally with PostgreSQL; 233 imported page drafts and one homepage draft.
-- Private content feed rejects missing and incorrect keys and returns only approved, published records.
-- Website supports explicit snapshot/CMS modes without leaking drafts through snapshot fallback.
-- Editor, Reviewer and Approver roles exist. Publication requires approval; story pages require consent; images require alternative text.
+- Independent APIN public site: 233 content records, including 106 publication records; local images and documents; no runtime dependency on the old APIN website.
+- Homepage, navigation, featured stories, news, panels and footer mapped to editable CMS fields.
+- Local Strapi/PostgreSQL: 233 imported page drafts and one homepage draft. Imported content has not been approved or published automatically.
+- Editor, Reviewer and Approver workflow; approval required to publish, consent checks for stories, alternative text checks for images.
+- Authenticated server-side published-content feed, fresh requests and no fallback to draft/snapshot content in CMS mode.
+- Uploaded images and documents delivered through a published-content allowlist, with type/size limits and no browser exposure of the CMS token. Unpublishing removes access on subsequent requests.
+- Keyboard focus restoration for search, mobile menu and preferences; desktop and 390px mobile visual/navigation checks.
+- Production website build, lint, CMS type checks, editorial/upload integration checks and isolated CMS delivery checks passed.
+- Route audit on 28 November: 235 routes, zero failures; missing route returns 404. The audit checks local assets, internal destinations and old-site dependencies.
 
-## Remaining work / acceptance evidence
+## Acceptance and launch dependencies
 
-| Item | Status / owner |
+| Item | Owner/status |
 | --- | --- |
-| Homepage featured slots, navigation and footer CMS mapping | Development outstanding; core homepage copy is editable |
-| New CMS upload delivery to website | Development outstanding; current media uses migrated local assets |
-| First administrator and named staff accounts | User/APIN setup needed |
-| Content owner, review dates, consent and approval per page | APIN editorial review required; all imports remain drafts |
-| Redirect inventory for every historical URL | Existing aliases implemented; reconcile against the proposal's full crawl before sign-off |
-| Four missing source documents | APIN must provide replacements; broken download buttons omitted |
-| Accessibility acceptance | Mobile/keyboard spot checks performed earlier; formal WCAG 2.1 AA audit and fixes outstanding |
-| Performance and security acceptance | Production build passes; Lighthouse targets and independent security assessment outstanding |
-| Staff task testing and training | Guide prepared; APIN session and acceptance results outstanding |
-| AWS hosting, backups, restore exercise and private CMS connectivity | Deferred by owner; not part of the local setup |
-| Formal Phase A sign-off | Pending APIN review, not implied by code completion |
+| Named staff accounts, content owners, dates, consent and final copy approval | APIN review required |
+| Four unavailable source documents | APIN replacements required; broken download controls omitted |
+| Complete historical URL inventory | Existing aliases implemented; reconcile proposal inventory before cutover |
+| Formal WCAG 2.1 AA, Lighthouse and independent security acceptance | Not certified by the development checks above |
+| Staff training and task-based acceptance | Editor guide and test steps supplied; APIN session/sign-off pending |
+| AWS, production CMS connectivity, cloud backup/restore and domain cutover | Deferred/excluded from this local milestone |
 
-## Staff review tasks
+The Vercel preview stays in snapshot mode until the reviewed CMS content and hosting are ready. CRM delivery, advanced research/impact features and multilingual work are later milestones. Current enquiry forms prepare an email draft and do not claim to submit it.
 
-Use both desktop and phone: find an expertise page; find and download a publication; search a topic; open a story; locate contact information; prepare an enquiry draft. In the CMS: edit a draft, review it, approve and publish a temporary test page, then unpublish it. Record expected result, actual result, issue, owner and retest outcome. Use consented test content only.
+## Review tasks
 
-CRM delivery, advanced research collections, Impact Explorer and multilingual/AI work remain separate later milestones. Current enquiry forms prepare an email draft and do not claim delivery.
+On desktop and phone: find an expertise page, search a topic, download a publication, read a story and prepare an enquiry. Locally in the CMS: edit a draft, attach an image with alternative text, review, approve and publish test content, then unpublish. Record actual outcomes and issues. Use consented test content only.

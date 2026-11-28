@@ -17,7 +17,7 @@ Four source downloads returned HTTP 404: IRB application form A; data-abstractio
 
 ## Remaining full-platform work before launch
 
-The current frontend uses a curated local content snapshot. The existing Strapi foundation has not yet been connected to these pages. PostgreSQL configuration, CMS import/editor review, CRM enquiry delivery, newsletter subscription delivery, current vacancies, approved privacy/terms, content consent and final editorial approval remain. Advanced impact data, studies/investigator/innovation collections and multilingual content need approved records and implementation. Hosting, domain cutover and redirects must be checked in the production environment. The staging noindex flag remains on.
+The Vercel preview uses a curated local content snapshot. Local Strapi/PostgreSQL, page imports, full homepage content mapping and upload delivery are implemented and tested. CMS editor review, CRM enquiry delivery, newsletter subscription delivery, current vacancies, approved privacy/terms, content consent and final editorial approval remain. Advanced impact data, studies/investigator/innovation collections and multilingual content need approved records and implementation. Hosting, domain cutover and redirects must be checked in the production environment. The staging noindex flag remains on.
 
 This is a standalone public-site content build, not a claim that the complete 6–8 week platform is launch-ready.
 

@@ -1,0 +1,42 @@
+{
+  "collectionName": "cmp_home_site_news",
+  "info": {
+    "displayName": "news"
+  },
+  "attributes": {
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "category": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "text",
+      "required": true
+    },
+    "imageUpload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageUploadAltText": {
+      "type": "string"
+    },
+    "href": {
+      "type": "text",
+      "required": true
+    },
+    "alt": {
+      "type": "text",
+      "required": true
+    },
+    "date": {
+      "type": "date",
+      "required": true
+    }
+  }
+}
