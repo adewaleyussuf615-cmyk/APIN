@@ -10,7 +10,9 @@
     "dev": "strapi develop",
     "build": "strapi build",
     "start": "strapi start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "setup:local": "node scripts/setup-local.cjs",
+    "test:editorial": "node scripts/editorial-test.cjs"
   },
   "dependencies": {
     "@strapi/strapi": "5.63.0",

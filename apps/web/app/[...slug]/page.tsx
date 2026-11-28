@@ -8,11 +8,12 @@ import { EnquiryForm } from '@/components/EnquiryForm';
 import { ContentBlocks } from '@/components/ContentBlocks';
 import { ContentListing } from '@/components/ContentListing';
 import { ShareTools } from '@/components/ShareTools';
-import { pages, findPage, sectionName, excerpt, ContentPage } from '@/lib/content';
+import { sectionName, excerpt, ContentPage } from '@/lib/content';
+import { getSiteContent } from '@/lib/cms';
 import routes from '@/content/routes.json';
 
 type Props = {params:Promise<{slug:string[]}>;searchParams:Promise<{q?:string;page?:string;section?:string;sort?:string}>};
-const hubs:Record<string,string[]>={
+const makeHubs = (pages:ContentPage[]):Record<string,string[]> => ({
  '/research/publications':pages.filter(p=>p.route.startsWith('/research/publications/')).map(p=>p.route),
  '/about':['/about/our-story','/about/mission','/about/leadership','/about/board','/about/management','/about/trustees','/about/history'],
  '/what-we-do':pages.filter(p=>p.route.startsWith('/what-we-do/')).map(p=>p.route),
@@ -24,7 +25,7 @@ const hubs:Record<string,string[]>={
  '/partner':['/partner/funders','/partner/governments','/partner/researchers','/partner/industry','/partner/technology'],
  '/resources':['/research/publications','/newsletter','/research/ethics'],
  '/events':pages.filter(p=>/conference|symposium|training|meeting/.test(p.route)&&p.route.startsWith('/impact/gallery/')).map(p=>p.route)
-};
+});
 const banners:Record<string,{name:string;alt:string}>={
  '/about':{name:'community',alt:'APIN community health engagement.'},
  '/what-we-do':{name:'maternal',alt:'A healthcare worker consulting with a mother and baby.'},
@@ -36,8 +37,9 @@ const banners:Record<string,{name:string;alt:string}>={
 };
 function Breadcrumbs({title,parent}:{title:string;parent?:{name:string;href:string}}){return <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">|</span>{parent&&<><Link href={parent.href}>{parent.name}</Link><span aria-hidden="true">|</span></>}<span aria-current="page">{title}</span></nav>;}
 function PageNav({links,label='On this page'}:{links:{name:string;href:string}[];label?:string}){return <aside className="page-rail"><details open><summary>{label}</summary><nav aria-label={label}>{links.map((l,i)=><Link key={l.href+i} href={l.href}>{l.name}</Link>)}</nav></details></aside>;}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const p=findPage('/'+slug.join('/'));return {title:(p?.title||'Search')+' | APIN Public Health Initiatives'};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {pages}=await getSiteContent();const {slug}=await params;const p=pages.find(p=>p.route==='/'+slug.join('/'));return {title:(p?.title||'Search')+' | APIN Public Health Initiatives'};}
 export default async function ContentRoute({params,searchParams}:Props){
+ const {pages}=await getSiteContent();const findPage=(route:string)=>pages.find(p=>p.route===route);const hubs=makeHubs(pages);
  const {slug}=await params;const route='/'+slug.join('/');const query=await searchParams;const lite=(await cookies()).get('apin-lite')?.value==='1';
  const alias=(routes as Record<string,string>)[slug.join('/')];if(alias&&alias!==route)permanentRedirect(alias);
  const page=findPage(route);if(!page&&route!='/search')notFound();

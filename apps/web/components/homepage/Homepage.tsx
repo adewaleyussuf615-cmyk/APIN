@@ -8,6 +8,7 @@ import { SocialLinks } from '@/components/SocialLinks';
 import { nigeriaPath } from '@/lib/nigeria';
 
 import routes from '@/content/routes.json';
+import homeSnapshot from '@/content/home.json';
 const youtube = 'https://www.youtube.com/channel/UCuZz59pjNHNsU2nJ0SNQ_sg';
 const link = (path: string) => (routes as Record<string, string>)[path] || '/' + path;
 const navigation = [
@@ -73,7 +74,7 @@ function Waves() {
   return <svg className="waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q300 0 700 100T1440 25V140H0Z" fill="#55beca" opacity=".08"/><path d="M0 105Q400 170 900 55T1440 80V140H0Z" fill="#a8d438" opacity=".09"/></svg>;
 }
 
-export function Homepage({ lite, children }: { lite: boolean; children?: React.ReactNode }) {
+export function Homepage({ lite, children, content = homeSnapshot }: { lite: boolean; children?: React.ReactNode; content?: typeof homeSnapshot }) {
   const [openMenu, setOpenMenu] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false);
@@ -139,11 +140,11 @@ export function Homepage({ lite, children }: { lite: boolean; children?: React.R
     </header>
 
     {children || <main id="main-content">
-      <section className="hero arcs" aria-labelledby="hero-title"><div className="shell hero-copy"><h1 id="hero-title">Advancing health.<br/>Transforming lives.</h1><p>Strengthening healthcare delivery, accelerating disease control and building resilient health systems in Nigeria.</p><CTA href={link('success-stories')}>Our stories</CTA></div></section>
+      <section className="hero arcs" aria-labelledby="hero-title"><div className="shell hero-copy"><h1 id="hero-title">{content.heroLineOne}<br/>{content.heroLineTwo}</h1><p>{content.heroIntro}</p><CTA href={link('success-stories')}>Our stories</CTA></div></section>
       <section className="introduction" aria-labelledby="about-heading">
         <div className="shell">
-          {!lite && <figure className="hero-photo"><Photo name="outreach" hero alt="APIN outreach workers speaking with a woman outside her home in a rural community."/><figcaption>Reaching communities with care. Photograph from APIN Public Health Initiatives.</figcaption></figure>}
-          <div className="about-card"><h2 id="about-heading">Who we are</h2><p>APIN Public Health Initiatives is a Nigerian non-governmental organisation dedicated to strengthening healthcare delivery, accelerating disease control and building resilient health systems.</p><a className="text-link" href={link('our-story-2')}>Learn more about APIN<Icon/></a></div>
+          {!lite && <figure className="hero-photo"><Photo name="outreach" hero alt="APIN outreach workers speaking with a woman outside her home in a rural community."/><figcaption>{content.heroCaption}</figcaption></figure>}
+          <div className="about-card"><h2 id="about-heading">Who we are</h2><p>{content.aboutIntro}</p><a className="text-link" href={link('our-story-2')}>Learn more about APIN<Icon/></a></div>
         </div>
       </section>
 

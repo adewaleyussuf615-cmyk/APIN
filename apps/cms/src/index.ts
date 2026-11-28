@@ -168,6 +168,15 @@ function assertPublishable(
     throw new errors.ValidationError("A resource file is required before publishing.");
   }
 
+  if (uid === 'api::website-page.website-page') {
+    if (typeof document.route !== 'string' || !/^\/(?!\/)[a-z0-9/_%-]+$/.test(document.route)) throw new errors.ValidationError('A valid internal page route is required.');
+    if (document.route.startsWith('/stories/') && document.consentConfirmed !== true) throw new errors.ValidationError('Confirm story consent before publishing.');
+    if (Array.isArray(document.contentBlocks)) for (const block of document.contentBlocks) {
+      if (!isRecord(block)) continue;
+      if (block.type === 'image' && (typeof block.src !== 'string' || !block.src.startsWith('/assets/') || !isPresent(block.alt))) throw new errors.ValidationError('Images require a local /assets/ path and alternative text.');
+      if (block.type === 'link' && (typeof block.href !== 'string' || !/^(\/(?!\/)|https:\/\/|mailto:|tel:|#)/.test(block.href))) throw new errors.ValidationError('Use a safe internal or HTTPS link.');
+    }
+  }
   assertImageAltText(strapi, contentType.attributes, document);
 }
 
@@ -257,6 +266,9 @@ export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     strapi.documents.use(async (context, next) => {
       if (context.action === "create" || context.action === "update") {
+        if (context.uid.startsWith('api::') && Reflect.get(context.params, 'status') === 'published') {
+          throw new errors.ValidationError('Save the draft, then use Publish so editorial checks run.');
+        }
         const data = context.params.data;
         const metadata = isRecord(data) ? Reflect.get(data, "metadata") : undefined;
         if (isRecord(data)) {
@@ -302,6 +314,10 @@ export default {
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await configureEditorialRoles(strapi);
+    if (process.env.APIN_IMPORT_MIGRATION === 'true') {
+      const { importWebsite } = await import('./utils/import-website');
+      await importWebsite(strapi);
+    }
 
     if (process.env.APIN_SEED_PLACEHOLDERS === "true") {
       const { seedPlaceholders } = await import("./utils/seed-placeholders");

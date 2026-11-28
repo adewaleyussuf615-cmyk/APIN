@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "website_pages",
+  "info": {
+    "singularName": "website-page",
+    "pluralName": "website-pages",
+    "displayName": "Website page",
+    "description": "Migrated public pages. Review before publishing."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "route": {
+      "type": "string",
+      "required": true
+    },
+    "legacyId": {
+      "type": "integer"
+    },
+    "date": {
+      "type": "date"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "private": true
+    },
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "required": true
+    },
+    "consentConfirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "contentBlocks": {
+      "type": "component",
+      "component": "shared.page-block",
+      "repeatable": true
+    }
+  }
+}

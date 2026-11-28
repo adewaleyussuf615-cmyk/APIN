@@ -9,8 +9,18 @@
     "resolveJsonModule": true,
     "outDir": "dist",
     "rootDir": ".",
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["./", "./**/*.ts"],
-  "exclude": ["node_modules", "build", "dist", ".cache"]
+  "include": [
+    "./**/*.ts",
+    "./src/**/*.json"
+  ],
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    ".cache"
+  ]
 }

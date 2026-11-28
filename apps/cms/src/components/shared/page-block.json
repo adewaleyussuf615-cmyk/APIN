@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_page_blocks",
+  "info": {
+    "displayName": "Page content block"
+  },
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "heading",
+        "paragraph",
+        "quote",
+        "image",
+        "link"
+      ],
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "src": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    }
+  }
+}

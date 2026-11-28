@@ -1,0 +1,39 @@
+{
+  "kind": "singleType",
+  "collectionName": "website_home",
+  "info": {
+    "singularName": "website-home",
+    "pluralName": "website-homes",
+    "displayName": "Website homepage"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metadata": {
+      "type": "component",
+      "component": "shared.content-metadata",
+      "required": true
+    },
+    "heroLineOne": {
+      "type": "text",
+      "required": true
+    },
+    "heroLineTwo": {
+      "type": "text",
+      "required": true
+    },
+    "heroIntro": {
+      "type": "text",
+      "required": true
+    },
+    "aboutIntro": {
+      "type": "text",
+      "required": true
+    },
+    "heroCaption": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

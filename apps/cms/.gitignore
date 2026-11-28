@@ -5,3 +5,6 @@ build/
 dist/
 node_modules/
 types/generated/
+
+public/uploads/*
+!public/uploads/.gitkeep

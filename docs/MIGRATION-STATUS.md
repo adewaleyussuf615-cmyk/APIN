@@ -24,3 +24,7 @@ This is a standalone public-site content build, not a claim that the complete 6â
 ## Validation
 
 Production build and ESLint passed. Desktop and mobile research navigation/search and the email draft preparation were checked in the browser. The page audit checks every content route, local asset references, old-site outbound dependencies and the 404 response; results are saved separately.
+
+## Local CMS integration update
+
+Strapi/PostgreSQL now runs locally. All 233 pages were imported as drafts; a private published-content feed and explicit website CMS mode are implemented. Vercel remains on the snapshot until approved CMS content and private hosting are ready. See CMS-EDITOR-GUIDE.md and PHASE-A-ACCEPTANCE.md for verified scope and remaining work.

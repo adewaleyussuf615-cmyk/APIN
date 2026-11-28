@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_DB: apin_cms
+      POSTGRES_USER: apin
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Run local setup first}
+    volumes:
+      - apin_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apin -d apin_cms"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+volumes:
+  apin_postgres:
